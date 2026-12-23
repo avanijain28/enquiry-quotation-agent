@@ -13,8 +13,8 @@ def load_inventory(path="inventory.csv"):
 
 
 def extract_order(message, products):
-    """LLM customer ke message se product aur quantity nikalta hai."""
-    client = Groq()  # GROQ_API_KEY environment se leta hai
+    """LLM extract product and quantity from the customer message."""
+    client = Groq()  # GROQ_API_KEY 
     prompt = (
         "Extract the order from the customer message. "
         f"Allowed products: {', '.join(products)}. "
@@ -35,7 +35,7 @@ def extract_order(message, products):
 
 
 def make_quotation(items, inventory):
-    """Stock check aur total Python karta hai, LLM nahi."""
+    """Python check stocks and done total, LLM doesn't """
     lines, total = ["QUOTATION (draft)"], 0
     for item in items:
         name = str(item["product"]).lower()
